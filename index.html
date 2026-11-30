@@ -79,6 +79,28 @@
   .j-miss { color: #64748b; }
   .pos-lift { color: #34d399; font-weight: 700; }
   .neg-lift { color: #f87171; font-weight: 700; }
+  .ai-card { border-color: #3b82f6; background: linear-gradient(180deg, #172133, #151c28); }
+  .ai-summary { background: rgba(59,130,246,0.12); border-left: 3px solid #60a5fa; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 13.5px; }
+  .ai-subhead { font-size: 13px; font-weight: 700; color: #93c5fd; margin: 12px 0 8px; }
+  .ai-picks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .ai-pick { background: rgba(15,20,28,0.65); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .ai-pick-head { margin-bottom: 4px; font-size: 13.5px; }
+  .ai-pick-model { color: var(--muted); font-size: 12px; margin-left: 4px; }
+  .ai-pick-body { font-size: 12.5px; color: #cbd5e1; }
+  .pick-tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; font-weight: 700; margin-right: 4px; }
+  .tag-main { background: #dc2626; color: #fff; }
+  .tag-sub { background: #d97706; color: #fff; }
+  .ai-pats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+  .ai-pat { background: rgba(15,20,28,0.5); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .ai-pat-head { font-size: 13px; margin-bottom: 4px; }
+  .ai-pat-body { font-size: 12.5px; color: #cbd5e1; }
+  .conf-badge { display: inline-block; font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; margin-right: 4px; }
+  .conf-hi { background: #059669; color: #fff; }
+  .conf-md { background: #2563eb; color: #fff; }
+  .conf-lo { background: #475569; color: #e2e8f0; }
+  .ai-footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-top: 12px; }
+  .ai-box { background: rgba(15,20,28,0.6); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; color: #cbd5e1; }
+  .ai-box.warn { border-color: rgba(245,158,11,0.45); }
 </style>
 </head>
 <body>
@@ -86,7 +108,7 @@
   <div class="sub">
     分析対象期間: 2026-11-19 〜 2026-11-29（11日間 / 計539レコード） |
     高稼働基準: 3500G+ | 低稼働(未検証): 2000G未満 |
-    生成: 2026-11-30 08:00
+    生成: 2026-11-30 17:37
   </div>
 
   <div class="grid-summary">
@@ -96,6 +118,24 @@
     <div class="kpi"><div class="k">据え置き / 凹み上げ / 埋もれ翌日</div><div class="v">17% / 6% / 4%</div></div>
     <div class="kpi"><div class="k">2000G+隣接相関 / 並び</div><div class="v">+0.11 / 2回</div></div>
   </div>
+
+  
+  <section class="card ai-card">
+    <div class="island-header">
+      <h2>🤖 Gemini 4 Neon デイリー考察 & 作戦レポート</h2>
+      <div class="island-kpi">モデル: <strong>gemini-4-neon</strong> / 生成: 2026-11-30 17:37</div>
+    </div>
+    <div class="ai-summary">11/27(金)の高設定9台放出の反動で、週末11/28(土)高3台・11/29(日)高2台と回収ムードが続いています。週明け11/30(月)も全体は高設定2〜4台程度の通常配分と想定しつつ、直近3日間で強化中のネオアイムEXと、2日連続で高設定ゼロに沈んだマイジャグVIの反動戻しに絞るピンポイント戦略が有効です。</div>
+    <div class="ai-subhead">🎯 AI 独自の注目台（本命・別角度）</div>
+    <div class="ai-picks-grid"><div class='ai-pick'><div class='ai-pick-head'><span class='pick-tag tag-main'>本命</span> <strong>台1274</strong> <span class='ai-pick-model'>ﾈｵｱｲﾑｼﾞｬｸﾞﾗｰEX</span></div><div class='ai-pick-body'>直近3日間で★5台と明確に強化中のネオアイムEXで、11/29に3.9★（4307G B18-R17）で初日投入された台。直近7日間で5組発生している「★の2日連続据え置き」パターンに最も合致する。期間合算がまだ弱く統計モデルTOP8圏外だが、2連済みの1269（モデル#7）より遥かに据え置き期待度が高い。</div></div><div class='ai-pick'><div class='ai-pick-head'><span class='pick-tag tag-main'>本命</span> <strong>台1295</strong> <span class='ai-pick-model'>ﾏｲｼﾞｬｸﾞﾗｰVI</span></div><div class='ai-pick-body'>統計モデル#6でも選出されたマイジャグVI前半番台の主力台（11/24に3.9★、11/26に4.8★、11/27に3.9★と7日間で3回★）。島全体が11/28・29と2日連続★ゼロで回収を終え、1295自身も2日間（2.3→2.1）ガス抜き済みのため、週明けの反動上げ戻しの筆頭候補。</div></div><div class='ai-pick'><div class='ai-pick-head'><span class='pick-tag tag-sub'>穴・別角度</span> <strong>台1270</strong> <span class='ai-pick-model'>ﾈｵｱｲﾑｼﾞｬｸﾞﾗｰEX</span></div><div class='ai-pick-body'>統計モデル圏外。11/28・29と2日連続★だった1269の右隣で、ネオアイムで確認された「+1右スライド（1268→1269、1273→1274）」の法則に合致する。1269の3日目落としと入れ替わる形での移動が狙い目。直近2日間（1334G→908G）低稼働放置されているが11/25に3.7（6797G）の実績もあり、朝イチの穴場。</div></div><div class='ai-pick'><div class='ai-pick-head'><span class='pick-tag tag-sub'>穴・別角度</span> <strong>台1298</strong> <span class='ai-pick-model'>ﾏｲｼﾞｬｸﾞﾗｰVI</span></div><div class='ai-pick-body'>統計モデル圏外（モデル#2の1305は直近7日間★ゼロの後半番台のため優先度を下げる）。1298は11/24(3.8★)・11/26(4.4★)・11/27(4.0★)と1295に並ぶ前半番台の看板台で、11/29はわずか1250G（B2-R2）で早見切りされた直後。2日間の冷却期間を経た反動狙いとして妙味がある。</div></div></div>
+    <div class="ai-subhead">🔍 スクリプト外の時系列・空間パターン仮説</div>
+    <div class="ai-pats-grid"><div class='ai-pat'><div class='ai-pat-head'><span class='conf-badge conf-hi'>高</span> <strong>★の「2日連続据え置き＆3日目落とし」周期</strong></div><div class='ai-pat-body'>直近7日間（11/23〜11/29）で推定3.8+（★）の2日連続据え置きが計5組発生しています（マイジャグ1294:11/24-25、1295:11/26-27、1298:11/26-27、ゴージャグ1290:11/27-28、ネオアイム1269:11/28-29）。一方で3日連続★は0件で、2連を終えた4台（1294・1295・1298・1290）は翌3日目に例外なく推定1.8〜2.6へ転落しています。11/29単発★の1274は据え置き候補、逆に2連済みの1269は3日目落としのリスクが高いと言えます。</div></div><div class='ai-pat'><div class='ai-pat-head'><span class='conf-badge conf-hi'>高</span> <strong>マイジャグVIの「週末2日間★ゼロ」と前半番台偏重</strong></div><div class='ai-pat-body'>11/24に7台→14台へ増台されたマイジャグVIは、11/24〜27の4日間で延べ11台の★が入りましたが、11/28(土)・29(日)は2日連続で★ゼロ（全14台が推定2.9以下）と急停止しました。また直近7日間の★計13件のうち11件が前半番台（1294〜1300）に集中しており（後半1301〜1307は1302・1303の2件のみ）、稼働率76%の主力島を3日連続で放置しにくい週明けは前半番台の上げ戻しが本命視されます。</div></div><div class='ai-pat'><div class='ai-pat-head'><span class='conf-badge conf-md'>中</span> <strong>ネオアイムEXへの強化シフトと「+1右スライド」</strong></div><div class='ai-pat-body'>ネオアイムEXは11/23〜26の4日間★ゼロでしたが、11/27に2台（1268・1273）、11/28に1台（1269）、11/29に2台（1269・1274）と直近3日間で計5台の★が集中し、11/29の全店★2台を独占しました。配置を見ると11/27の1268★→翌28日に右隣1269★、11/27の1273★→29日に右隣1274★と、+1右スライドが2例確認できます。稼働率33%と低いため、隣への移動狙いは埋もれやすい盲点です。</div></div><div class='ai-pat'><div class='ai-pat-head'><span class='conf-badge conf-lo'>仮説</span> <strong>0のつく日・平日月曜のベース配分（仮説）</strong></div><div class='ai-pat-body'>11日間で11/26(木)高5台・11/27(金・7のつく日)高9台が突出する一方、前回の0のつく日である11/20(金)は高2台・平均2.60と弱く、前回の月曜11/23(祝)も高3台・平均2.76に留まりました。サンプルが少なく断定はできませんが、11/30(月)に特定日としての強い上乗せは期待しにくく、高設定2〜4台前後の通常配分になるという仮説のもとで立ち回るのが安全です。</div></div></div>
+    <div class="ai-footer-grid">
+      <div class="ai-box"><strong>📝 昨日の答え合わせ振り返り:</strong> 11/29は全体加重2.71（高2台）に対し、モデルTOP5は平均2.21（高0台）と不発でした。原因は、モデルが期間合算の強さに引っ張られて「2日連続★の3日目落とし」に該当するゴージャグ1290（実際2.14）を#1に推したこと、およびマイジャグVIの週末2日連続★ゼロの回収フェーズとネオアイムEXへの急激な強化シフトを読み切れなかった点にあります。</div>
+      <div class="ai-box warn"><strong>⚠️ 今日の警戒・撤退ライン:</strong> 統計モデル#7のネオアイム1269は2日連続★後の3日目落としパターン（過去4例すべて推定2.6以下へ転落）に該当するため深追い厳禁です。また平日月曜で全体の高設定は少数と想定し、狙い台でも2000G時点でREG確率が設定4目安を大きく下回る場合は早めの撤退を徹底してください。</div>
+    </div>
+  </section>
+
 
   <section class="card">
     <h2>店の設定配置傾向サマリー（稼働ムラ・常連稼働・フェーズ変化考慮）</h2>
