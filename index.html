@@ -101,6 +101,15 @@
   .ai-footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-top: 12px; }
   .ai-box { background: rgba(15,20,28,0.6); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; color: #cbd5e1; }
   .ai-box.warn { border-color: rgba(245,158,11,0.45); }
+  .live-card { border-color: #10b981; background: linear-gradient(180deg, #132522, #151c28); }
+  .live-badge { background: #059669; color: #fff; font-weight: 700; }
+  .live-row td { border-top: 2px solid #10b981; }
+  .live-label { color: #34d399; }
+  .b-empty, .b-play { position: absolute; top: 2px; left: 2px; font-size: 9px; padding: 0 3px; border-radius: 3px; font-weight: 700; }
+  .b-empty { background: #059669; color: #fff; }
+  .b-play { background: #dc2626; color: #fff; }
+  .rt-empty { color: #34d399; font-weight: 700; white-space: nowrap; }
+  .rt-play { color: #f87171; font-weight: 600; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -108,7 +117,7 @@
   <div class="sub">
     分析対象期間: 2026-11-19 〜 2026-12-01（13日間 / 計637レコード） |
     高稼働基準: 3500G+ | 低稼働(未検証): 2000G未満 |
-    生成: 2026-12-02 09:35
+    生成: 2026-12-02 16:34
   </div>
 
   <div class="grid-summary">
@@ -118,6 +127,31 @@
     <div class="kpi"><div class="k">据え置き / 凹み上げ / 埋もれ翌日</div><div class="v">19% / 7% / 3%</div></div>
     <div class="kpi"><div class="k">2000G+隣接相関 / 並び</div><div class="v">+0.07 / 4回</div></div>
   </div>
+
+  
+  <section class="card live-card">
+    <div class="island-header">
+      <h2>⚡ リアルタイム稼働 & 後ヅモ空き台レーダー <span class="badge live-badge">LIVE 2026-12-02 16:34</span></h2>
+      <div class="island-kpi">
+        現在稼働: <strong>遊技中 39台</strong> / <strong>空き 10台</strong> (全49台)
+        <button id="btn-rt-empty" class="mode-btn active" style="margin-left:8px;padding:3px 10px;font-size:12px;" onclick="filterLive(true)">🟢 空き台のみ</button>
+        <button id="btn-rt-all" class="mode-btn" style="padding:3px 10px;font-size:12px;" onclick="filterLive(false)">全台表示</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">順</th><th>状況</th><th class="num">台番</th><th>機種</th>
+            <th class="num">後ヅモ統合</th><th class="num">当日LIVE実績 (G / B-R / 合算 / RB)</th>
+            <th class="num">現ハマり</th><th class="num">朝イチ予測</th><th>判定</th>
+          </tr>
+        </thead>
+        <tbody><tr class='rt-row' data-empty='0'><td class='num'><strong>#1</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1305</strong></td><td>ﾏｲｼﾞｬｸﾞﾗｰVI</td><td class='num'><span class='pill' style='background:rgb(188,149,28);color:#ffffff'>3.75</span></td><td class='num'>2.56 (209G / B0 R0 / - / RB -)</td><td class='num'>198G</td><td class='num'>3.89 (#2)</td><td>👀 朝イチ本命(稼働中)</td></tr><tr class='rt-row' data-empty='1'><td class='num'><strong>#2</strong></td><td><span class='rt-empty'>🟢 空き</span></td><td class='num'><strong>1290</strong></td><td>ｺﾞｰｺﾞｰｼﾞｬｸﾞﾗｰ3</td><td class='num'><span class='pill' style='background:rgb(149,142,49);color:#ffffff'>3.47</span></td><td class='num'>2.61 (223G / B0 R0 / - / RB -)</td><td class='num'>223G</td><td class='num'>3.57 (#3)</td><td>💎 朝イチ本命・未開拓</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#3</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1304</strong></td><td>ﾏｲｼﾞｬｸﾞﾗｰVI</td><td class='num'><span class='pill' style='background:rgb(138,139,56);color:#ffffff'>3.39</span></td><td class='num'>3.66 (2980G / B11 R13 / 1/124.2 / RB 1/229)</td><td class='num'>85G</td><td class='num'>2.95 (#13)</td><td>🔥 高設定挙動(稼働中)</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#4</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1302</strong></td><td>ﾏｲｼﾞｬｸﾞﾗｰVI</td><td class='num'><span class='pill' style='background:rgb(136,138,57);color:#ffffff'>3.38</span></td><td class='num'>3.40 (4219G / B19 R15 / 1/124.1 / RB 1/281)</td><td class='num'>55G</td><td class='num'>3.33 (#4)</td><td>🔥 高設定挙動(稼働中)</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#5</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1295</strong></td><td>ﾏｲｼﾞｬｸﾞﾗｰVI</td><td class='num'><span class='pill' style='background:rgb(130,137,61);color:#ffffff'>3.34</span></td><td class='num'>2.17 (911G / B3 R0 / 1/303.7 / RB -)</td><td class='num'>242G</td><td class='num'>3.94 (#1)</td><td>👀 朝イチ本命(稼働中)</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#6</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1279</strong></td><td>ﾈｵｱｲﾑｼﾞｬｸﾞﾗｰEX</td><td class='num'><span class='pill' style='background:rgb(119,134,67);color:#ffffff'>3.27</span></td><td class='num'>3.31 (2147G / B11 R8 / 1/113.0 / RB 1/268)</td><td class='num'>109G</td><td class='num'>3.23 (#5)</td><td>🔥 高設定挙動(稼働中)</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#7</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1269</strong></td><td>ﾈｵｱｲﾑｼﾞｬｸﾞﾗｰEX</td><td class='num'><span class='pill' style='background:rgb(107,131,74);color:#ffffff'>3.19</span></td><td class='num'>3.27 (3030G / B11 R11 / 1/137.7 / RB 1/275)</td><td class='num'>29G</td><td class='num'>3.05 (#11)</td><td>🔥 高設定挙動(稼働中)</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#8</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1283</strong></td><td>ｺﾞｰｺﾞｰｼﾞｬｸﾞﾗｰ3</td><td class='num'><span class='pill' style='background:rgb(105,130,75);color:#ffffff'>3.18</span></td><td class='num'>3.47 (1315G / B9 R7 / 1/82.2 / RB 1/188)</td><td class='num'>230G</td><td class='num'>2.97 (#12)</td><td>✨ 好挙動</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#9</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1277</strong></td><td>ﾈｵｱｲﾑｼﾞｬｸﾞﾗｰEX</td><td class='num'><span class='pill' style='background:rgb(91,127,84);color:#ffffff'>3.09</span></td><td class='num'>3.04 (1810G / B10 R6 / 1/113.1 / RB 1/302)</td><td class='num'>61G</td><td class='num'>3.14 (#8)</td><td>－ 様子見</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#10</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1281</strong></td><td>ｺﾞｰｺﾞｰｼﾞｬｸﾞﾗｰ3</td><td class='num'><span class='pill' style='background:rgb(89,126,85);color:#ffffff'>3.08</span></td><td class='num'>2.77 (627G / B3 R2 / 1/125.4 / RB 1/314)</td><td class='num'>18G</td><td class='num'>3.19 (#7)</td><td>👀 朝イチ本命(稼働中)</td></tr><tr class='rt-row' data-empty='1'><td class='num'><strong>#11</strong></td><td><span class='rt-empty'>🟢 空き</span></td><td class='num'><strong>1267</strong></td><td>ﾈｵｱｲﾑｼﾞｬｸﾞﾗｰEX</td><td class='num'><span class='pill' style='background:rgb(84,125,88);color:#ffffff'>3.04</span></td><td class='num'>2.61 (190G / B0 R0 / - / RB -)</td><td class='num'>190G</td><td class='num'>3.09 (#10)</td><td>💎 朝イチ本命・未開拓</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#12</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1300</strong></td><td>ﾏｲｼﾞｬｸﾞﾗｰVI</td><td class='num'><span class='pill' style='background:rgb(79,123,91);color:#ffffff'>3.01</span></td><td class='num'>3.16 (2966G / B11 R11 / 1/134.8 / RB 1/270)</td><td class='num'>10G</td><td class='num'>2.77 (#20)</td><td>🔥 高設定挙動(稼働中)</td></tr><tr class='rt-row' data-empty='1'><td class='num'><strong>#13</strong></td><td><span class='rt-empty'>🟢 空き</span></td><td class='num'><strong>1270</strong></td><td>ﾈｵｱｲﾑｼﾞｬｸﾞﾗｰEX</td><td class='num'><span class='pill' style='background:rgb(63,119,100);color:#ffffff'>2.91</span></td><td class='num'>2.78 (0G / B0 R0 / - / RB -)</td><td class='num'>0G</td><td class='num'>2.91 (#15)</td><td>－ 様子見</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#14</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1264</strong></td><td>ﾌｧﾝｷｰｼﾞｬｸﾞﾗｰ2KT</td><td class='num'><span class='pill' style='background:rgb(63,119,100);color:#ffffff'>2.91</span></td><td class='num'>3.09 (808G / B2 R4 / 1/134.7 / RB 1/202)</td><td class='num'>22G</td><td class='num'>2.83 (#19)</td><td>－ 様子見</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#15</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1272</strong></td><td>ﾈｵｱｲﾑｼﾞｬｸﾞﾗｰEX</td><td class='num'><span class='pill' style='background:rgb(52,116,107);color:#ffffff'>2.84</span></td><td class='num'>3.01 (2173G / B11 R7 / 1/120.7 / RB 1/310)</td><td class='num'>84G</td><td class='num'>2.64 (#23)</td><td>－ 様子見</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#16</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1288</strong></td><td>ｺﾞｰｺﾞｰｼﾞｬｸﾞﾗｰ3</td><td class='num'><span class='pill' style='background:rgb(49,115,108);color:#ffffff'>2.82</span></td><td class='num'>2.78 (1790G / B8 R6 / 1/127.9 / RB 1/298)</td><td class='num'>13G</td><td class='num'>2.86 (#17)</td><td>－ 様子見</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#17</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1296</strong></td><td>ﾏｲｼﾞｬｸﾞﾗｰVI</td><td class='num'><span class='pill' style='background:rgb(45,114,111);color:#ffffff'>2.80</span></td><td class='num'>3.02 (1521G / B5 R6 / 1/138.3 / RB 1/254)</td><td class='num'>106G</td><td class='num'>2.61 (#26)</td><td>－ 様子見</td></tr><tr class='rt-row' data-empty='0'><td class='num'><strong>#18</strong></td><td><span class='rt-play'>🔴 遊技中</span></td><td class='num'><strong>1294</strong></td><td>ﾏｲｼﾞｬｸﾞﾗｰVI</td><td class='num'><span class='pill' style='background:rgb(44,114,111);color:#ffffff'>2.79</span></td><td class='num'>2.51 (2752G / B12 R7 / 1/144.8 / RB 1/393)</td><td class='num'>210G</td><td class='num'>3.22 (#6)</td><td>－ 様子見</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
 
   
   <section class="card ai-card">
@@ -733,7 +767,28 @@
 根拠: 総合バランス上位'><div class='est'>1.95</div><div class='meta'>#46位</div></td><td class='hm-cell static-cell' style='background:rgb(30,96,113);color:#ffffff' title='台1263 今日予測スコア: 2.38 (全体36位)
 根拠: 総合バランス上位'><div class='est'>2.38</div><div class='meta'>#36位</div></td><td class='hm-cell static-cell' style='background:rgb(50,116,108);color:#ffffff' title='台1264 今日予測スコア: 2.83 (全体19位)
 根拠: 前日粘られ不発'><div class='est'>2.83</div><div class='meta'>#19位</div></td><td class='hm-cell static-cell' style='background:rgb(30,70,100);color:#ffffff' title='台1265 今日予測スコア: 1.78 (全体49位)
-根拠: 末尾5強い'><div class='est'>1.78</div><div class='meta'>#49位</div></td></tr></tbody>
+根拠: 末尾5強い'><div class='est'>1.78</div><div class='meta'>#49位</div></td></tr><tr class='live-row'><td class='date-col live-label'>⚡LIVE<div class='chg-tag'>16:34</div></td><td class='hm-cell static-cell' style='background:rgb(34,75,86);color:#ffffff' title='⚡LIVE 2026-12-02 16:34 台1259 (遊技中)
+現在: 2104G (現ハマり 161G) / B10 R5 / 合算 1/140.3 (RB 1/421)
+当日推定: 2.66 / 朝イチ予測: 2.35(#38位) / 統合後ヅモスコア: 2.52
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.66</div><div class='meta'>2104G</div><div class='meta'>B10 R5</div></td><td class='hm-cell static-cell' style='background:rgb(35,57,70);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1260 (遊技中)
+現在: 286G (現ハマり 286G) / B0 R0 / 合算 - (RB -)
+当日推定: 2.53 / 朝イチ予測: 2.09(#44位) / 統合後ヅモスコア: 2.15
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.53</div><div class='meta'>286G</div><div class='meta'>B0 R0</div></td><td class='hm-cell static-cell' style='background:rgb(35,57,70);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1261 (遊技中)
+現在: 455G (現ハマり 139G) / B2 R0 / 合算 1/227.5 (RB -)
+当日推定: 2.51 / 朝イチ予測: 2.55(#27位) / 統合後ヅモスコア: 2.54
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.51</div><div class='meta'>455G</div><div class='meta'>B2 R0</div></td><td class='hm-cell static-cell' style='background:rgb(35,57,70);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1262 (遊技中)
+現在: 627G (現ハマり 167G) / B1 R1 / 合算 1/313.5 (RB 1/627)
+当日推定: 2.52 / 朝イチ予測: 1.95(#46位) / 統合後ヅモスコア: 2.10
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.52</div><div class='meta'>627G</div><div class='meta'>B1 R1</div></td><td class='hm-cell static-cell' style='background:rgb(35,59,71);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1263 (空き)
+現在: 203G (現ハマり 172G) / B1 R0 / 合算 1/203.0 (RB -)
+当日推定: 2.66 / 朝イチ予測: 2.38(#36位) / 統合後ヅモスコア: 2.41
+判定: － 様子見'><span class='b-empty'>空</span><div class='est'>2.66</div><div class='meta'>203G</div><div class='meta'>B1 R0</div></td><td class='hm-cell static-cell' style='background:rgb(48,63,63);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1264 (遊技中)
+現在: 808G (現ハマり 22G) / B2 R4 / 合算 1/134.7 (RB 1/202)
+当日推定: 3.09 / 朝イチ予測: 2.83(#19位) / 統合後ヅモスコア: 2.91
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>3.09</div><div class='meta'>808G</div><div class='meta'>B2 R4</div></td><td class='hm-cell static-cell' style='background:rgb(35,55,69);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1265 (遊技中)
+現在: 779G (現ハマり 282G) / B2 R0 / 合算 1/389.5 (RB -)
+当日推定: 2.29 / 朝イチ予測: 1.78(#49位) / 統合後ヅモスコア: 1.93
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.29</div><div class='meta'>779G</div><div class='meta'>B2 R0</div></td></tr></tbody>
                 </table>
               </div>
             </section>
@@ -1520,7 +1575,49 @@
 根拠: 総合バランス上位'><div class='est'>2.34</div><div class='meta'>#40位</div></td><td class='hm-cell static-cell' style='background:rgb(98,128,79);color:#ffffff' title='台1277 今日予測スコア: 3.14 (全体8位)
 根拠: 期間合算強(高0回)'><div class='est'>★3.14</div><div class='meta'>#8位</div></td><td class='hm-cell static-cell' style='background:rgb(30,95,112);color:#ffffff' title='台1278 今日予測スコア: 2.35 (全体39位)
 根拠: 総合バランス上位'><div class='est'>2.35</div><div class='meta'>#39位</div></td><td class='hm-cell static-cell' style='background:rgb(113,132,70);color:#ffffff' title='台1279 今日予測スコア: 3.23 (全体5位)
-根拠: 単発★据え置き期待(+0.28) / 期間合算強(高1回) / 常連高稼働台'><div class='est'>★3.23</div><div class='meta'>#5位</div></td></tr></tbody>
+根拠: 単発★据え置き期待(+0.28) / 期間合算強(高1回) / 常連高稼働台'><div class='est'>★3.23</div><div class='meta'>#5位</div></td></tr><tr class='live-row'><td class='date-col live-label'>⚡LIVE<div class='chg-tag'>16:34</div></td><td class='hm-cell static-cell' style='background:rgb(40,66,73);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1266 (遊技中)
+現在: 1376G (現ハマり 158G) / B7 R4 / 合算 1/125.1 (RB 1/344)
+当日推定: 2.81 / 朝イチ予測: 1.87(#48位) / 統合後ヅモスコア: 2.28
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.81</div><div class='meta'>1376G</div><div class='meta'>B7 R4</div></td><td class='hm-cell static-cell' style='background:rgb(35,58,71);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1267 (空き)
+現在: 190G (現ハマり 190G) / B0 R0 / 合算 - (RB -)
+当日推定: 2.61 / 朝イチ予測: 3.09(#10位) / 統合後ヅモスコア: 3.04
+判定: 💎 朝イチ本命・未開拓'><span class='b-empty'>空</span><div class='est'>2.61</div><div class='meta'>190G</div><div class='meta'>B0 R0</div></td><td class='hm-cell static-cell' style='background:rgb(34,68,82);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1268 (遊技中)
+現在: 1995G (現ハマり 216G) / B10 R4 / 合算 1/142.5 (RB 1/499)
+当日推定: 2.39 / 朝イチ予測: 3.09(#9位) / 統合後ヅモスコア: 2.72
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.39</div><div class='meta'>1995G</div><div class='meta'>B10 R4</div></td><td class='hm-cell static-cell' style='background:rgb(92,105,64);color:#ffffff' title='⚡LIVE 2026-12-02 16:34 台1269 (遊技中)
+現在: 3030G (現ハマり 29G) / B11 R11 / 合算 1/137.7 (RB 1/275)
+当日推定: 3.27 / 朝イチ予測: 3.05(#11位) / 統合後ヅモスコア: 3.19
+判定: 🔥 高設定挙動(稼働中)'><span class='b-play'>遊</span><div class='est'>3.27</div><div class='meta'>3030G</div><div class='meta'>B11 R11</div></td><td class='hm-cell static-cell' style='background:rgb(38,60,70);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1270 (空き)
+現在: 0G (現ハマり 0G) / B0 R0 / 合算 - (RB -)
+当日推定: 2.78 / 朝イチ予測: 2.91(#15位) / 統合後ヅモスコア: 2.91
+判定: － 様子見'><span class='b-empty'>空</span><div class='est'>2.78</div><div class='meta'>0G</div><div class='meta'>B0 R0</div></td><td class='hm-cell static-cell' style='background:rgb(50,63,62);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1271 (遊技中)
+現在: 788G (現ハマり 16G) / B8 R3 / 合算 1/71.6 (RB 1/263)
+当日推定: 3.13 / 朝イチ予測: 2.21(#43位) / 統合後ヅモスコア: 2.49
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>3.13</div><div class='meta'>788G</div><div class='meta'>B8 R3</div></td><td class='hm-cell static-cell' style='background:rgb(57,82,74);color:#ffffff' title='⚡LIVE 2026-12-02 16:34 台1272 (遊技中)
+現在: 2173G (現ハマり 84G) / B11 R7 / 合算 1/120.7 (RB 1/310)
+当日推定: 3.01 / 朝イチ予測: 2.64(#23位) / 統合後ヅモスコア: 2.84
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>3.01</div><div class='meta'>2173G</div><div class='meta'>B11 R7</div></td><td class='hm-cell static-cell' style='background:rgb(35,55,69);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1273 (遊技中)
+現在: 738G (現ハマり 250G) / B3 R0 / 合算 1/246.0 (RB -)
+当日推定: 2.26 / 朝イチ予測: 2.87(#16位) / 統合後ヅモスコア: 2.69
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.26</div><div class='meta'>738G</div><div class='meta'>B3 R0</div></td><td class='hm-cell static-cell' style='background:rgb(35,57,70);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1274 (空き)
+現在: 407G (現ハマり 354G) / B1 R0 / 合算 1/407.0 (RB -)
+当日推定: 2.45 / 朝イチ予測: 2.43(#35位) / 統合後ヅモスコア: 2.43
+判定: － 様子見'><span class='b-empty'>空</span><div class='est'>2.45</div><div class='meta'>407G</div><div class='meta'>B1 R0</div></td><td class='hm-cell static-cell' style='background:rgb(65,74,60);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1275 (遊技中)
+現在: 1473G (現ハマり 30G) / B8 R6 / 合算 1/105.2 (RB 1/246)
+当日推定: 3.31 / 朝イチ予測: 2.25(#42位) / 統合後ヅモスコア: 2.73
+判定: ✨ 好挙動'><span class='b-play'>遊</span><div class='est'>3.31</div><div class='meta'>1473G</div><div class='meta'>B8 R6</div></td><td class='hm-cell static-cell' style='background:rgb(36,59,71);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1276 (空き)
+現在: 65G (現ハマり 65G) / B0 R0 / 合算 - (RB -)
+当日推定: 2.72 / 朝イチ予測: 2.34(#40位) / 統合後ヅモスコア: 2.35
+判定: － 様子見'><span class='b-empty'>空</span><div class='est'>2.72</div><div class='meta'>65G</div><div class='meta'>B0 R0</div></td><td class='hm-cell static-cell' style='background:rgb(56,77,70);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1277 (遊技中)
+現在: 1810G (現ハマり 61G) / B10 R6 / 合算 1/113.1 (RB 1/302)
+当日推定: 3.04 / 朝イチ予測: 3.14(#8位) / 統合後ヅモスコア: 3.09
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>3.04</div><div class='meta'>1810G</div><div class='meta'>B10 R6</div></td><td class='hm-cell static-cell' style='background:rgb(40,60,68);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1278 (遊技中)
+現在: 225G (現ハマり 100G) / B0 R1 / 合算 1/225.0 (RB 1/225)
+当日推定: 2.84 / 朝イチ予測: 2.35(#39位) / 統合後ヅモスコア: 2.40
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.84</div><div class='meta'>225G</div><div class='meta'>B0 R1</div></td><td class='hm-cell static-cell' style='background:rgb(78,88,60);color:#ffffff' title='⚡LIVE 2026-12-02 16:34 台1279 (遊技中)
+現在: 2147G (現ハマり 109G) / B11 R8 / 合算 1/113.0 (RB 1/268)
+当日推定: 3.31 / 朝イチ予測: 3.23(#5位) / 統合後ヅモスコア: 3.27
+判定: 🔥 高設定挙動(稼働中)'><span class='b-play'>遊</span><div class='est'>3.31</div><div class='meta'>2147G</div><div class='meta'>B11 R8</div></td></tr></tbody>
                 </table>
               </div>
             </section>
@@ -2307,7 +2404,49 @@
 根拠: 強台の低稼働埋もれ / 期間合算強(高4回)'><div class='est'>★3.57</div><div class='meta'>#3位</div></td><td class='hm-cell static-cell' style='background:rgb(30,102,116);color:#ffffff' title='台1291 今日予測スコア: 2.51 (全体29位)
 根拠: 総合バランス上位'><div class='est'>2.51</div><div class='meta'>#29位</div></td><td class='hm-cell static-cell' style='background:rgb(30,91,110);color:#ffffff' title='台1292 今日予測スコア: 2.26 (全体41位)
 根拠: 総合バランス上位'><div class='est'>2.26</div><div class='meta'>#41位</div></td><td class='hm-cell static-cell' style='background:rgb(30,99,114);color:#ffffff' title='台1293 今日予測スコア: 2.45 (全体33位)
-根拠: 前日粘られ不発'><div class='est'>2.45</div><div class='meta'>#33位</div></td></tr></tbody>
+根拠: 前日粘られ不発'><div class='est'>2.45</div><div class='meta'>#33位</div></td></tr><tr class='live-row'><td class='date-col live-label'>⚡LIVE<div class='chg-tag'>16:34</div></td><td class='hm-cell static-cell' style='background:rgb(78,85,58);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1280 (空き)
+現在: 1958G (現ハマり 476G) / B5 R10 / 合算 1/130.5 (RB 1/196)
+当日推定: 3.36 / 朝イチ予測: 2.04(#45位) / 統合後ヅモスコア: 2.73
+判定: ✨ 好挙動'><span class='b-empty'>空</span><div class='est'>3.36</div><div class='meta'>1958G</div><div class='meta'>B5 R10</div></td><td class='hm-cell static-cell' style='background:rgb(37,60,70);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1281 (遊技中)
+現在: 627G (現ハマり 18G) / B3 R2 / 合算 1/125.4 (RB 1/314)
+当日推定: 2.77 / 朝イチ予測: 3.19(#7位) / 統合後ヅモスコア: 3.08
+判定: 👀 朝イチ本命(稼働中)'><span class='b-play'>遊</span><div class='est'>2.77</div><div class='meta'>627G</div><div class='meta'>B3 R2</div></td><td class='hm-cell static-cell' style='background:rgb(35,57,70);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1282 (空き)
+現在: 778G (現ハマり 262G) / B5 R1 / 合算 1/129.7 (RB 1/778)
+当日推定: 2.52 / 朝イチ予測: 2.36(#37位) / 統合後ヅモスコア: 2.41
+判定: － 様子見'><span class='b-empty'>空</span><div class='est'>2.52</div><div class='meta'>778G</div><div class='meta'>B5 R1</div></td><td class='hm-cell static-cell' style='background:rgb(70,73,55);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1283 (遊技中)
+現在: 1315G (現ハマり 230G) / B9 R7 / 合算 1/82.2 (RB 1/188)
+当日推定: 3.47 / 朝イチ予測: 2.97(#12位) / 統合後ヅモスコア: 3.18
+判定: ✨ 好挙動'><span class='b-play'>遊</span><div class='est'>3.47</div><div class='meta'>1315G</div><div class='meta'>B9 R7</div></td><td class='hm-cell static-cell' style='background:rgb(38,60,69);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1284 (遊技中)
+現在: 237G (現ハマり 209G) / B0 R1 / 合算 1/237.0 (RB 1/237)
+当日推定: 2.79 / 朝イチ予測: 2.76(#21位) / 統合後ヅモスコア: 2.76
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.79</div><div class='meta'>237G</div><div class='meta'>B0 R1</div></td><td class='hm-cell static-cell' style='background:rgb(35,59,71);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1285 (遊技中)
+現在: 726G (現ハマり 356G) / B2 R2 / 合算 1/181.5 (RB 1/363)
+当日推定: 2.66 / 朝イチ予測: 2.49(#30位) / 統合後ヅモスコア: 2.54
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.66</div><div class='meta'>726G</div><div class='meta'>B2 R2</div></td><td class='hm-cell static-cell' style='background:rgb(35,56,70);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1286 (遊技中)
+現在: 883G (現ハマり 190G) / B2 R1 / 合算 1/294.3 (RB 1/883)
+当日推定: 2.38 / 朝イチ予測: 2.64(#22位) / 統合後ヅモスコア: 2.56
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.38</div><div class='meta'>883G</div><div class='meta'>B2 R1</div></td><td class='hm-cell static-cell' style='background:rgb(34,62,76);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1287 (空き)
+現在: 1533G (現ハマり 80G) / B6 R3 / 合算 1/170.3 (RB 1/511)
+当日推定: 2.39 / 朝イチ予測: 2.91(#14位) / 統合後ヅモスコア: 2.67
+判定: － 様子見'><span class='b-empty'>空</span><div class='est'>2.39</div><div class='meta'>1533G</div><div class='meta'>B6 R3</div></td><td class='hm-cell static-cell' style='background:rgb(39,72,79);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1288 (遊技中)
+現在: 1790G (現ハマり 13G) / B8 R6 / 合算 1/127.9 (RB 1/298)
+当日推定: 2.78 / 朝イチ予測: 2.86(#17位) / 統合後ヅモスコア: 2.82
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.78</div><div class='meta'>1790G</div><div class='meta'>B8 R6</div></td><td class='hm-cell static-cell' style='background:rgb(35,56,70);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1289 (遊技中)
+現在: 484G (現ハマり 484G) / B0 R0 / 合算 - (RB -)
+当日推定: 2.43 / 朝イチ予測: 2.48(#31位) / 統合後ヅモスコア: 2.47
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.43</div><div class='meta'>484G</div><div class='meta'>B0 R0</div></td><td class='hm-cell static-cell' style='background:rgb(35,58,71);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1290 (空き)
+現在: 223G (現ハマり 223G) / B0 R0 / 合算 - (RB -)
+当日推定: 2.61 / 朝イチ予測: 3.57(#3位) / 統合後ヅモスコア: 3.47
+判定: 💎 朝イチ本命・未開拓'><span class='b-empty'>空</span><div class='est'>2.61</div><div class='meta'>223G</div><div class='meta'>B0 R0</div></td><td class='hm-cell static-cell' style='background:rgb(35,59,71);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1291 (遊技中)
+現在: 590G (現ハマり 312G) / B0 R2 / 合算 1/295.0 (RB 1/295)
+当日推定: 2.70 / 朝イチ予測: 2.51(#29位) / 統合後ヅモスコア: 2.56
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.70</div><div class='meta'>590G</div><div class='meta'>B0 R2</div></td><td class='hm-cell static-cell' style='background:rgb(34,63,77);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1292 (遊技中)
+現在: 1585G (現ハマり 297G) / B1 R4 / 合算 1/317.0 (RB 1/396)
+当日推定: 2.40 / 朝イチ予測: 2.26(#41位) / 統合後ヅモスコア: 2.33
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.40</div><div class='meta'>1585G</div><div class='meta'>B1 R4</div></td><td class='hm-cell static-cell' style='background:rgb(35,61,73);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1293 (遊技中)
+現在: 1170G (現ハマり 68G) / B6 R3 / 合算 1/130.0 (RB 1/390)
+当日推定: 2.63 / 朝イチ予測: 2.45(#33位) / 統合後ヅモスコア: 2.52
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.63</div><div class='meta'>1170G</div><div class='meta'>B6 R3</div></td></tr></tbody>
                 </table>
               </div>
             </section>
@@ -3094,7 +3233,49 @@
 根拠: 単発★据え置き期待(+0.28)'><div class='est'>2.95</div><div class='meta'>#13位</div></td><td class='hm-cell static-cell' style='background:rgb(193,143,28);color:#ffffff' title='台1305 今日予測スコア: 3.89 (全体2位)
 根拠: 単発★据え置き期待(+0.28) / 期間合算強(高4回) / 末尾5強い'><div class='est'>★3.89</div><div class='meta'>#2位</div></td><td class='hm-cell static-cell' style='background:rgb(30,76,103);color:#ffffff' title='台1306 今日予測スコア: 1.91 (全体47位)
 根拠: 総合バランス上位'><div class='est'>1.91</div><div class='meta'>#47位</div></td><td class='hm-cell static-cell' style='background:rgb(30,107,118);color:#ffffff' title='台1307 今日予測スコア: 2.63 (全体24位)
-根拠: 総合バランス上位'><div class='est'>2.63</div><div class='meta'>#24位</div></td></tr></tbody>
+根拠: 総合バランス上位'><div class='est'>2.63</div><div class='meta'>#24位</div></td></tr><tr class='live-row'><td class='date-col live-label'>⚡LIVE<div class='chg-tag'>16:34</div></td><td class='hm-cell static-cell' style='background:rgb(33,80,93);color:#ffffff' title='⚡LIVE 2026-12-02 16:34 台1294 (遊技中)
+現在: 2752G (現ハマり 210G) / B12 R7 / 合算 1/144.8 (RB 1/393)
+当日推定: 2.51 / 朝イチ予測: 3.22(#6位) / 統合後ヅモスコア: 2.79
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.51</div><div class='meta'>2752G</div><div class='meta'>B12 R7</div></td><td class='hm-cell static-cell' style='background:rgb(35,54,69);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1295 (遊技中)
+現在: 911G (現ハマり 242G) / B3 R0 / 合算 1/303.7 (RB -)
+当日推定: 2.17 / 朝イチ予測: 3.94(#1位) / 統合後ヅモスコア: 3.34
+判定: 👀 朝イチ本命(稼働中)'><span class='b-play'>遊</span><div class='est'>2.17</div><div class='meta'>911G</div><div class='meta'>B3 R0</div></td><td class='hm-cell static-cell' style='background:rgb(51,71,68);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1296 (遊技中)
+現在: 1521G (現ハマり 106G) / B5 R6 / 合算 1/138.3 (RB 1/254)
+当日推定: 3.02 / 朝イチ予測: 2.61(#26位) / 統合後ヅモスコア: 2.80
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>3.02</div><div class='meta'>1521G</div><div class='meta'>B5 R6</div></td><td class='hm-cell static-cell' style='background:rgb(35,55,69);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1297 (遊技中)
+現在: 1006G (現ハマり 166G) / B2 R1 / 合算 1/335.3 (RB 1/1006)
+当日推定: 2.23 / 朝イチ予測: 2.84(#18位) / 統合後ヅモスコア: 2.62
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.23</div><div class='meta'>1006G</div><div class='meta'>B2 R1</div></td><td class='hm-cell static-cell' style='background:rgb(35,54,69);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1298 (空き)
+現在: 782G (現ハマり 468G) / B2 R0 / 合算 1/391.0 (RB -)
+当日推定: 2.21 / 朝イチ予測: 2.48(#32位) / 統合後ヅモスコア: 2.39
+判定: － 様子見'><span class='b-empty'>空</span><div class='est'>2.21</div><div class='meta'>782G</div><div class='meta'>B2 R0</div></td><td class='hm-cell static-cell' style='background:rgb(34,64,79);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1299 (遊技中)
+現在: 1763G (現ハマり 415G) / B5 R4 / 合算 1/195.9 (RB 1/441)
+当日推定: 2.35 / 朝イチ予測: 2.62(#25位) / 統合後ヅモスコア: 2.49
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.35</div><div class='meta'>1763G</div><div class='meta'>B5 R4</div></td><td class='hm-cell static-cell' style='background:rgb(79,100,71);color:#ffffff' title='⚡LIVE 2026-12-02 16:34 台1300 (遊技中)
+現在: 2966G (現ハマり 10G) / B11 R11 / 合算 1/134.8 (RB 1/270)
+当日推定: 3.16 / 朝イチ予測: 2.77(#20位) / 統合後ヅモスコア: 3.01
+判定: 🔥 高設定挙動(稼働中)'><span class='b-play'>遊</span><div class='est'>3.16</div><div class='meta'>2966G</div><div class='meta'>B11 R11</div></td><td class='hm-cell static-cell' style='background:rgb(36,67,77);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1301 (遊技中)
+現在: 1501G (現ハマり 356G) / B4 R5 / 合算 1/166.8 (RB 1/300)
+当日推定: 2.72 / 朝イチ予測: 2.55(#28位) / 統合後ヅモスコア: 2.63
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.72</div><div class='meta'>1501G</div><div class='meta'>B4 R5</div></td><td class='hm-cell static-cell' style='background:rgb(132,133,55);color:#ffffff' title='⚡LIVE 2026-12-02 16:34 台1302 (遊技中)
+現在: 4219G (現ハマり 55G) / B19 R15 / 合算 1/124.1 (RB 1/281)
+当日推定: 3.40 / 朝イチ予測: 3.33(#4位) / 統合後ヅモスコア: 3.38
+判定: 🔥 高設定挙動(稼働中)'><span class='b-play'>遊</span><div class='est'>3.40</div><div class='meta'>4219G</div><div class='meta'>B19 R15</div></td><td class='hm-cell static-cell' style='background:rgb(47,93,91);color:#ffffff' title='⚡LIVE 2026-12-02 16:34 台1303 (遊技中)
+現在: 3042G (現ハマり 406G) / B11 R10 / 合算 1/144.9 (RB 1/304)
+当日推定: 2.84 / 朝イチ予測: 2.43(#34位) / 統合後ヅモスコア: 2.69
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.84</div><div class='meta'>3042G</div><div class='meta'>B11 R10</div></td><td class='hm-cell static-cell' style='background:rgb(131,114,40);color:#ffffff' title='⚡LIVE 2026-12-02 16:34 台1304 (遊技中)
+現在: 2980G (現ハマり 85G) / B11 R13 / 合算 1/124.2 (RB 1/229)
+当日推定: 3.66 / 朝イチ予測: 2.95(#13位) / 統合後ヅモスコア: 3.39
+判定: 🔥 高設定挙動(稼働中)'><span class='b-play'>遊</span><div class='est'>3.66</div><div class='meta'>2980G</div><div class='meta'>B11 R13</div></td><td class='hm-cell static-cell' style='background:rgb(35,58,71);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1305 (遊技中)
+現在: 209G (現ハマり 198G) / B0 R0 / 合算 - (RB -)
+当日推定: 2.56 / 朝イチ予測: 3.89(#2位) / 統合後ヅモスコア: 3.75
+判定: 👀 朝イチ本命(稼働中)'><span class='b-play'>遊</span><div class='est'>2.56</div><div class='meta'>209G</div><div class='meta'>B0 R0</div></td><td class='hm-cell static-cell' style='background:rgb(35,56,69);color:#b8c4d6' title='⚡LIVE 2026-12-02 16:34 台1306 (遊技中)
+現在: 533G (現ハマり 390G) / B1 R0 / 合算 1/533.0 (RB -)
+当日推定: 2.34 / 朝イチ予測: 1.91(#47位) / 統合後ヅモスコア: 2.01
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.34</div><div class='meta'>533G</div><div class='meta'>B1 R0</div></td><td class='hm-cell static-cell' style='background:rgb(34,71,84);color:#ffffff' title='⚡LIVE 2026-12-02 16:34 台1307 (遊技中)
+現在: 2113G (現ハマり 130G) / B9 R5 / 合算 1/150.9 (RB 1/423)
+当日推定: 2.47 / 朝イチ予測: 2.63(#24位) / 統合後ヅモスコア: 2.54
+判定: － 様子見'><span class='b-play'>遊</span><div class='est'>2.47</div><div class='meta'>2113G</div><div class='meta'>B9 R5</div></td></tr></tbody>
                 </table>
               </div>
             </section>
@@ -3154,6 +3335,18 @@ function setMode(mode) {
     }
   });
 }
+function filterLive(onlyEmpty) {
+  const b1 = document.getElementById('btn-rt-empty');
+  const b2 = document.getElementById('btn-rt-all');
+  if (b1 && b2) {
+    b1.classList.toggle('active', onlyEmpty);
+    b2.classList.toggle('active', !onlyEmpty);
+  }
+  document.querySelectorAll('.rt-row').forEach(tr => {
+    tr.style.display = (onlyEmpty && tr.dataset.empty !== '1') ? 'none' : '';
+  });
+}
+if (document.querySelector('.rt-row')) { filterLive(true); }
 </script>
 </body>
 </html>
